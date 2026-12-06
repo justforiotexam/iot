@@ -145,35 +145,37 @@ int main()
 {
 title: "2. Smallest and Largest of Array",
 code: `#include <stdio.h>
+#include <stdlib.h>
 
-int main()
-{
-    int arr[100], n, i;
-    int smallest, largest;
+int main(){
 
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
+    int *a,n;
 
-    printf("Enter elements: ");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
+    printf("Enter the number of elements:");
+    scanf("%d",&n);
 
-    smallest = largest = arr[0];
+    a = (int*)malloc(n*sizeof(int));
+    
+    for(int i=0;i<n;i++){
+        printf("Enter the %d element:",i+1);
+        scanf("%d",&a[i]);
+    }
+    int small=a[0];
+    int large=a[0];
 
-    for(i = 1; i < n; i++)
-    {
-        if(arr[i] < smallest)
-            smallest = arr[i];
-
-        if(arr[i] > largest)
-            largest = arr[i];
+    for(int j=0;j<n;j++){
+        if(a[j]<small){
+            small=a[j];
+        }
+        if(a[j]>large){
+            large=a[j];
+        }
     }
 
-    printf("Smallest = %d", smallest);
-    printf("\\nLargest = %d", largest);
-
-    return 0;
-}`
+    printf("Large:%d\n",large);
+    printf("small%d",small);
+}
+`
 },
 
 {
@@ -182,33 +184,22 @@ code: `#include <stdio.h>
 
 int main()
 {
-    int arr[100], n, i, search, found = 0;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter elements: ");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
-
-    printf("Enter search element: ");
-    scanf("%d", &search);
-
-    for(i = 0; i < n; i++)
+    int n,search;
+    printf("Enter number of element you want:");
+    scanf("%d",&n);
+    int arr[n];
+    for(int i=0;i<n;i++)
     {
-        if(arr[i] == search)
-        {
-            found = 1;
-            break;
-        }
+        scanf("%d",&arr[i]);
     }
-
-    if(found)
-        printf("Element found at position %d", i+1);
-    else
-        printf("Element not found");
-
-    return 0;
+    printf("enter the number to search:");
+    scanf("%d",&search);
+    for(int j=0;j<n;j++){
+        if(search == arr[0]){
+            printf("position %d",j+1);
+        }
+        return 0;
+    }
 }`
 },
 
@@ -216,45 +207,32 @@ int main()
 title: "4. Binary Search Technique",
 code: `#include <stdio.h>
 
-int main()
-{
-    int arr[100], n, i, search;
-    int low, high, mid, found = 0;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter sorted elements: ");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
-
-    printf("Enter search element: ");
-    scanf("%d", &search);
-
-    low = 0;
-    high = n - 1;
-
-    while(low <= high)
-    {
-        mid = (low + high) / 2;
-
-        if(arr[mid] == search)
-        {
-            found = 1;
-            break;
-        }
-        else if(search < arr[mid])
-            high = mid - 1;
-        else
-            low = mid + 1;
+int main(){
+    int n,i,search,low,high,mid;
+    printf("Enter the number  of elements:");
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++){
+        printf("Enter the %d element: ",i+1);
+        scanf("%d",&a[i]);
     }
-
-    if(found)
-        printf("Element found at position %d", mid+1);
-    else
-        printf("Element not found");
-
-    return 0;
+    printf("Enter the element to search: ");
+    scanf("%d",&search);
+    low = 0,high=n-1;
+    while(low<=high){
+        mid = (low + high) /2;
+        if(a[mid]==search){
+            printf("element found at the %d position",mid+1);
+            return 0;
+        }
+        else if(a[mid]<search){
+            low = mid+1;
+        }
+        else {
+            high =mid-1;
+        }
+    }
+    
 }`
 },
 
