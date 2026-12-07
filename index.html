@@ -1,852 +1,1282 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Structure Using C Lab</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBMS Practical Command Library</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 20px;
-    background: #0b1220;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    text-align: center;
-    padding: 25px;
-}
-
-header h1 {
-    color: #60a5fa;
-}
-
-.container {
-    max-width: 1000px;
-    margin: auto;
-}
-
-.toolbar {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-input {
-    flex: 1;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #334155;
-    background: #1e293b;
-    color: white;
-}
-
-button {
-    padding: 10px 15px;
-    background: #3b82f6;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #2563eb;
-}
-
-.program {
-    background: #172337;
-    border: 1px solid #334155;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    overflow: hidden;
-}
-
-.program h2 {
-    padding: 15px;
-    margin: 0;
-    font-size: 18px;
-}
-
-.program button {
-    margin: 0 15px 15px;
-}
-
-pre {
-    background: #080f1c;
-    padding: 18px;
-    overflow-x: auto;
-    color: #dbeafe;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.hidden {
-    display: none;
-}
+:root{--bg:#0b1020;--panel:#121c30;--panel2:#17243b;--line:#2b3b58;--text:#eef3ff;--muted:#9eacc5;--accent:#72e3c0;--code:#080d17}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+header{max-width:1100px;margin:auto;padding:38px 20px 24px} .eyebrow{color:var(--accent);font-weight:800;letter-spacing:2px;font-size:11px}
+h1{font-size:clamp(28px,5vw,44px);margin:8px 0} .sub{color:var(--muted);max-width:720px;margin:0}
+.toolbar{max-width:1100px;margin:0 auto 20px;padding:0 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input{flex:1;min-width:230px;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:15px}
+#count{color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:auto;padding:0 20px 55px;display:grid;gap:20px}
+.program{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.program-title{padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.number{font-size:11px;letter-spacing:1.6px;color:var(--accent);font-weight:800}
+h2{font-size:19px;margin:5px 0 0;line-height:1.35}
+button{border:0;border-radius:8px;padding:9px 13px;font-weight:750;cursor:pointer}
+.copy-program{background:var(--accent);color:#06251d} .copy-one{background:#263957;color:#e9f0ff;border:1px solid #3a5074;padding:7px 12px}
+.commands{padding:4px 16px 18px} .command{margin-top:13px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--code)}
+.command-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;background:var(--panel2);gap:10px}
+.tag{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--accent)}
+pre{margin:0;padding:14px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#dbe6ff;font:13px/1.65 Consolas,monospace}
+.hidden{display:none!important} .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#06251d;padding:10px 16px;border-radius:30px;font-weight:800;opacity:0;transition:.2s} .toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);padding:0 20px 30px;font-size:12px}
+@media(max-width:600px){.program-title{align-items:flex-start;flex-direction:column}.copy-program{width:100%}}
 </style>
 </head>
-
 <body>
-
-<header>
-    <h1>DATA STRUCTURE USING C LAB</h1>
-    <p>All 15 Programs – Copy Your Code Easily</p>
-</header>
-
-<div class="container">
-
-<div class="toolbar">
-    <input type="text" id="search"
-    placeholder="Search programs...">
-    <button onclick="copyAll()">Copy All</button>
-</div>
-
-<div id="programs"></div>
-
-</div>
-
+<header><div class="eyebrow">DBMS PRACTICALS • COMMAND-WISE COPY</div>
+<h1>DBMS Practical Command Library</h1>
+<p class="sub">Each operation is separated by its purpose — CREATE, INSERT, READ, UPDATE / EDIT, DELETE, TRANSACTION, and MongoDB actions. Copy only the command you need, or copy the complete program.</p></header>
+<div class="toolbar"><input id="search" type="search" placeholder="Search: create, insert, update, delete, MongoDB, employee..."><span id="count">9 programs</span></div>
+<main id="list">
+    <section class="program" id="program-1" data-title="1. write and execute sql commands in mysql to create a product database and perform basic database operations.">
+      <div class="program-title">
+        <div><span class="number">PROGRAM 01</span><h2>1. Write and execute SQL commands in MySQL to create a Product database and perform basic database operations.</h2></div>
+        <button class="copy-program" data-id="1">Copy full program</button>
+      </div>
+      <div class="commands">
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p1-c1">Copy</button>
+          </div>
+          <pre><code id="p1-c1">CREATE DATABASE product_practical;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SELECT DATABASE</span>
+            <button class="copy-one" data-target="p1-c2">Copy</button>
+          </div>
+          <pre><code id="p1-c2">USE product_practical;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p1-c3">Copy</button>
+          </div>
+          <pre><code id="p1-c3">CREATE TABLE product ( product_id INT PRIMARY KEY, product_name VARCHAR(50), quantity INT, price DECIMAL(10,2) );</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INSERT</span>
+            <button class="copy-one" data-target="p1-c4">Copy</button>
+          </div>
+          <pre><code id="p1-c4">INSERT INTO product VALUES (1, &#x27;Laptop&#x27;, 10, 55000), (2, &#x27;Keyboard&#x27;, 25, 1200), (3, &#x27;Mouse&#x27;, 30, 800), (4, &#x27;Monitor&#x27;, 15, 15000), (5, &#x27;Printer&#x27;, 8, 12000);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p1-c5">Copy</button>
+          </div>
+          <pre><code id="p1-c5">SELECT * FROM product;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p1-c6">Copy</button>
+          </div>
+          <pre><code id="p1-c6">SELECT * FROM product WHERE price &gt; 1000;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p1-c7">Copy</button>
+          </div>
+          <pre><code id="p1-c7">SELECT product_name, price FROM product;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p1-c8">Copy</button>
+          </div>
+          <pre><code id="p1-c8">SELECT MAX(price) AS highest_price FROM product;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p1-c9">Copy</button>
+          </div>
+          <pre><code id="p1-c9">SELECT AVG(price) AS average_price FROM product;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">UPDATE / EDIT</span>
+            <button class="copy-one" data-target="p1-c10">Copy</button>
+          </div>
+          <pre><code id="p1-c10">UPDATE product SET price = 1300 WHERE product_id = 2;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DELETE</span>
+            <button class="copy-one" data-target="p1-c11">Copy</button>
+          </div>
+          <pre><code id="p1-c11">DELETE FROM product WHERE product_id = 3;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p1-c12">Copy</button>
+          </div>
+          <pre><code id="p1-c12">SELECT * FROM product;</code></pre>
+        </article></div>
+    </section>
+    <section class="program" id="program-2" data-title="2. write and execute sql commands in mysql to create an employee database and perform advanced employee salary operations.">
+      <div class="program-title">
+        <div><span class="number">PROGRAM 02</span><h2>2. Write and execute SQL commands in MySQL to create an Employee database and perform advanced employee salary operations.</h2></div>
+        <button class="copy-program" data-id="2">Copy full program</button>
+      </div>
+      <div class="commands">
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p2-c1">Copy</button>
+          </div>
+          <pre><code id="p2-c1">CREATE DATABASE employee_practical;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SELECT DATABASE</span>
+            <button class="copy-one" data-target="p2-c2">Copy</button>
+          </div>
+          <pre><code id="p2-c2">USE employee_practical;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p2-c3">Copy</button>
+          </div>
+          <pre><code id="p2-c3">CREATE TABLE employee ( emp_id INT PRIMARY KEY, emp_name VARCHAR(50), department VARCHAR(30), age INT, salary DECIMAL(10,2) );</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INSERT</span>
+            <button class="copy-one" data-target="p2-c4">Copy</button>
+          </div>
+          <pre><code id="p2-c4">INSERT INTO employee VALUES (101, &#x27;Arun&#x27;, &#x27;IT&#x27;, 25, 35000), (102, &#x27;Priya&#x27;, &#x27;HR&#x27;, 28, 45000), (103, &#x27;Rahul&#x27;, &#x27;IT&#x27;, 30, 55000), (104, &#x27;Sneha&#x27;, &#x27;Finance&#x27;, 26, 40000), (105, &#x27;Kiran&#x27;, &#x27;IT&#x27;, 32, 60000), (106, &#x27;Anitha&#x27;, &#x27;HR&#x27;, 29, 38000), (107, &#x27;Vijay&#x27;, &#x27;Finance&#x27;, 35, 65000), (108, &#x27;Asha&#x27;, &#x27;IT&#x27;, 27, 50000);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c5">Copy</button>
+          </div>
+          <pre><code id="p2-c5">SELECT * FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c6">Copy</button>
+          </div>
+          <pre><code id="p2-c6">SELECT * FROM employee WHERE salary BETWEEN 30000 AND 60000;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c7">Copy</button>
+          </div>
+          <pre><code id="p2-c7">SELECT * FROM employee WHERE emp_name LIKE &#x27;A%&#x27;;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c8">Copy</button>
+          </div>
+          <pre><code id="p2-c8">SELECT * FROM employee WHERE department IN (&#x27;IT&#x27;, &#x27;HR&#x27;);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c9">Copy</button>
+          </div>
+          <pre><code id="p2-c9">SELECT * FROM employee ORDER BY salary DESC;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c10">Copy</button>
+          </div>
+          <pre><code id="p2-c10">SELECT MAX(salary) AS maximum_salary, MIN(salary) AS minimum_salary, AVG(salary) AS average_salary FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c11">Copy</button>
+          </div>
+          <pre><code id="p2-c11">SELECT department, COUNT(*) AS employee_count FROM employee GROUP BY department;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c12">Copy</button>
+          </div>
+          <pre><code id="p2-c12">SELECT department, AVG(salary) AS average_salary FROM employee GROUP BY department HAVING AVG(salary) &gt; 40000;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c13">Copy</button>
+          </div>
+          <pre><code id="p2-c13">SELECT * FROM employee WHERE salary &gt; (SELECT AVG(salary) FROM employee);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">UPDATE / EDIT</span>
+            <button class="copy-one" data-target="p2-c14">Copy</button>
+          </div>
+          <pre><code id="p2-c14">UPDATE employee SET salary = salary * 1.10 WHERE department = &#x27;IT&#x27;;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DELETE</span>
+            <button class="copy-one" data-target="p2-c15">Copy</button>
+          </div>
+          <pre><code id="p2-c15">DELETE FROM employee WHERE salary &lt; 25000;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p2-c16">Copy</button>
+          </div>
+          <pre><code id="p2-c16">SELECT * FROM employee;</code></pre>
+        </article></div>
+    </section>
+    <section class="program" id="program-3" data-title="3. write and execute sql commands in mysql to demonstrate transaction management using start transaction,commit,and rollback operations on an employee database.">
+      <div class="program-title">
+        <div><span class="number">PROGRAM 03</span><h2>3. Write and execute SQL commands in MySQL to demonstrate transaction management using START TRANSACTION,COMMIT,and ROLLBACK operations on an Employee database.</h2></div>
+        <button class="copy-program" data-id="3">Copy full program</button>
+      </div>
+      <div class="commands">
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p3-c1">Copy</button>
+          </div>
+          <pre><code id="p3-c1">CREATE DATABASE employee_db;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SELECT DATABASE</span>
+            <button class="copy-one" data-target="p3-c2">Copy</button>
+          </div>
+          <pre><code id="p3-c2">USE employee_db;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p3-c3">Copy</button>
+          </div>
+          <pre><code id="p3-c3">CREATE TABLE employee ( id INT PRIMARY KEY, name VARCHAR(50), department VARCHAR(30), salary DECIMAL(10,2) );</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INSERT</span>
+            <button class="copy-one" data-target="p3-c4">Copy</button>
+          </div>
+          <pre><code id="p3-c4">INSERT INTO employee VALUES (101, &#x27;Anu&#x27;, &#x27;HR&#x27;, 30000), (102, &#x27;Rahul&#x27;, &#x27;IT&#x27;, 45000), (103, &#x27;Priya&#x27;, &#x27;Finance&#x27;, 40000), (104, &#x27;Meena&#x27;, &#x27;IT&#x27;, 50000), (105, &#x27;Arun&#x27;, &#x27;Marketing&#x27;, 35000);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p3-c5">Copy</button>
+          </div>
+          <pre><code id="p3-c5">SELECT * FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">START TRANSACTION</span>
+            <button class="copy-one" data-target="p3-c6">Copy</button>
+          </div>
+          <pre><code id="p3-c6">START TRANSACTION;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">UPDATE / EDIT</span>
+            <button class="copy-one" data-target="p3-c7">Copy</button>
+          </div>
+          <pre><code id="p3-c7">UPDATE employee SET salary = salary + 5000 WHERE id = 102;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p3-c8">Copy</button>
+          </div>
+          <pre><code id="p3-c8">SELECT * FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">COMMIT</span>
+            <button class="copy-one" data-target="p3-c9">Copy</button>
+          </div>
+          <pre><code id="p3-c9">COMMIT;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p3-c10">Copy</button>
+          </div>
+          <pre><code id="p3-c10">SELECT * FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">START TRANSACTION</span>
+            <button class="copy-one" data-target="p3-c11">Copy</button>
+          </div>
+          <pre><code id="p3-c11">START TRANSACTION;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">UPDATE / EDIT</span>
+            <button class="copy-one" data-target="p3-c12">Copy</button>
+          </div>
+          <pre><code id="p3-c12">UPDATE employee SET salary = 100000 WHERE id = 103;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p3-c13">Copy</button>
+          </div>
+          <pre><code id="p3-c13">SELECT * FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">ROLLBACK</span>
+            <button class="copy-one" data-target="p3-c14">Copy</button>
+          </div>
+          <pre><code id="p3-c14">ROLLBACK;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p3-c15">Copy</button>
+          </div>
+          <pre><code id="p3-c15">SELECT * FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">START TRANSACTION</span>
+            <button class="copy-one" data-target="p3-c16">Copy</button>
+          </div>
+          <pre><code id="p3-c16">START TRANSACTION;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DELETE</span>
+            <button class="copy-one" data-target="p3-c17">Copy</button>
+          </div>
+          <pre><code id="p3-c17">DELETE FROM employee WHERE id = 105;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p3-c18">Copy</button>
+          </div>
+          <pre><code id="p3-c18">SELECT * FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">ROLLBACK</span>
+            <button class="copy-one" data-target="p3-c19">Copy</button>
+          </div>
+          <pre><code id="p3-c19">ROLLBACK;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p3-c20">Copy</button>
+          </div>
+          <pre><code id="p3-c20">SELECT * FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">START TRANSACTION</span>
+            <button class="copy-one" data-target="p3-c21">Copy</button>
+          </div>
+          <pre><code id="p3-c21">START TRANSACTION;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DELETE</span>
+            <button class="copy-one" data-target="p3-c22">Copy</button>
+          </div>
+          <pre><code id="p3-c22">DELETE FROM employee WHERE id = 105;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p3-c23">Copy</button>
+          </div>
+          <pre><code id="p3-c23">SELECT * FROM employee;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">COMMIT</span>
+            <button class="copy-one" data-target="p3-c24">Copy</button>
+          </div>
+          <pre><code id="p3-c24">COMMIT;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p3-c25">Copy</button>
+          </div>
+          <pre><code id="p3-c25">SELECT * FROM employee;</code></pre>
+        </article></div>
+    </section>
+    <section class="program" id="program-4" data-title="4.online reservation system">
+      <div class="program-title">
+        <div><span class="number">PROGRAM 04</span><h2>4.ONLINE RESERVATION SYSTEM</h2></div>
+        <button class="copy-program" data-id="4">Copy full program</button>
+      </div>
+      <div class="commands">
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p4-c1">Copy</button>
+          </div>
+          <pre><code id="p4-c1">CREATE DATABASE online_reservation;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SELECT DATABASE</span>
+            <button class="copy-one" data-target="p4-c2">Copy</button>
+          </div>
+          <pre><code id="p4-c2">USE online_reservation;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p4-c3">Copy</button>
+          </div>
+          <pre><code id="p4-c3">CREATE TABLE users (
+user_id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50) UNIQUE NOT NULL,
+password VARCHAR(50) NOT NULL
+);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p4-c4">Copy</button>
+          </div>
+          <pre><code id="p4-c4">CREATE TABLE trains (
+train_id INT PRIMARY KEY,
+train_name VARCHAR(100),
+source VARCHAR(50),
+destination VARCHAR(50),
+seats INT,
+fare DECIMAL(10,2)
+);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p4-c5">Copy</button>
+          </div>
+          <pre><code id="p4-c5">CREATE TABLE reservations (
+pnr INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT,
+train_id INT,
+passenger_name VARCHAR(100),
+age INT,
+seats_booked INT,
+total_fare DECIMAL(10,2),
+FOREIGN KEY (user_id) REFERENCES users(user_id),
+FOREIGN KEY (train_id) REFERENCES trains(train_id)
+);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INSERT</span>
+            <button class="copy-one" data-target="p4-c6">Copy</button>
+          </div>
+          <pre><code id="p4-c6">INSERT INTO trains VALUES
+(101, &#x27;Deccan Express&#x27;, &#x27;Mumbai&#x27;, &#x27;Pune&#x27;, 50, 150.00),
+(102, &#x27;Godavari Express&#x27;, &#x27;Mumbai&#x27;, &#x27;Nashik&#x27;, 40, 200.00),
+(103, &#x27;Rajdhani Express&#x27;, &#x27;Mumbai&#x27;, &#x27;Delhi&#x27;, 60, 1500.00);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p4-c7">Copy</button>
+          </div>
+          <pre><code id="p4-c7">SELECT * FROM trains;</code></pre>
+        </article></div>
+    </section>
+    <section class="program" id="program-5" data-title="5. banking system with various schemes">
+      <div class="program-title">
+        <div><span class="number">PROGRAM 05</span><h2>5. BANKING SYSTEM WITH VARIOUS SCHEMES</h2></div>
+        <button class="copy-program" data-id="5">Copy full program</button>
+      </div>
+      <div class="commands">
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p5-c1">Copy</button>
+          </div>
+          <pre><code id="p5-c1">CREATE DATABASE bank_db;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SELECT DATABASE</span>
+            <button class="copy-one" data-target="p5-c2">Copy</button>
+          </div>
+          <pre><code id="p5-c2">USE bank_db;</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p5-c3">Copy</button>
+          </div>
+          <pre><code id="p5-c3">CREATE TABLE customers (
+customer_id INT PRIMARY KEY,
+customer_name VARCHAR(50) NOT NULL,
+phone VARCHAR(15)
+);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p5-c4">Copy</button>
+          </div>
+          <pre><code id="p5-c4">CREATE TABLE schemes (
+scheme_id INT PRIMARY KEY,
+scheme_name VARCHAR(40),
+interest_rate DECIMAL(5,2)
+);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p5-c5">Copy</button>
+          </div>
+          <pre><code id="p5-c5">CREATE TABLE accounts (
+account_no INT PRIMARY KEY,
+customer_id INT,
+scheme_id INT,
+balance DECIMAL(12,2) DEFAULT 0,
+FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+FOREIGN KEY (scheme_id) REFERENCES schemes(scheme_id),
+CHECK (balance &gt;= 0)
+);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE</span>
+            <button class="copy-one" data-target="p5-c6">Copy</button>
+          </div>
+          <pre><code id="p5-c6">CREATE TABLE transactions (
+transaction_id INT AUTO_INCREMENT PRIMARY KEY,
+account_no INT,
+transaction_type VARCHAR(20),
+amount DECIMAL(12,2),
+transaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY (account_no) REFERENCES accounts(account_no)
+);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INSERT</span>
+            <button class="copy-one" data-target="p5-c7">Copy</button>
+          </div>
+          <pre><code id="p5-c7">INSERT INTO schemes VALUES
+(1, &#x27;Savings Account&#x27;, 3.00),
+(2, &#x27;Fixed Deposit&#x27;, 6.50),
+(3, &#x27;Recurring Deposit&#x27;, 6.00);</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ / DISPLAY</span>
+            <button class="copy-one" data-target="p5-c8">Copy</button>
+          </div>
+          <pre><code id="p5-c8">SELECT * FROM schemes;</code></pre>
+        </article></div>
+    </section>
+    <section class="program" id="program-6" data-title="6. design an e-commerce product catalog system using mongodb as a storage engine and">
+      <div class="program-title">
+        <div><span class="number">PROGRAM 06</span><h2>6. Design an E-Commerce product catalog system using MongoDB as a storage engine and</h2></div>
+        <button class="copy-program" data-id="6">Copy full program</button>
+      </div>
+      <div class="commands">
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">COMMAND</span>
+            <button class="copy-one" data-target="p6-c1">Copy</button>
+          </div>
+          <pre><code id="p6-c1">insert values.</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SELECT DATABASE</span>
+            <button class="copy-one" data-target="p6-c2">Copy</button>
+          </div>
+          <pre><code id="p6-c2">use ecommerce</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE PRODUCT COLLECTION</span>
+            <button class="copy-one" data-target="p6-c3">Copy</button>
+          </div>
+          <pre><code id="p6-c3">db.createCollection(&quot;products&quot;)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INSERT MULTIPLE PRODUCT RECORDS</span>
+            <button class="copy-one" data-target="p6-c4">Copy</button>
+          </div>
+          <pre><code id="p6-c4">db.products.insertMany([
+{
+product_id: 101,
+name: &quot;Laptop&quot;,
+category: &quot;Electronics&quot;,
+brand: &quot;Dell&quot;,
+price: 55000,
+stock: 10,
+specifications: {
+processor: &quot;Intel i5&quot;,
+ram: &quot;8GB&quot;,
+storage: &quot;512GB SSD&quot;
+}
+},
+{
+product_id: 102,
+name: &quot;Smartphone&quot;,
+category: &quot;Electronics&quot;,
+brand: &quot;Samsung&quot;,
+price: 25000,
+stock: 20,
+specifications: {
+processor: &quot;Snapdragon&quot;,
+ram: &quot;8GB&quot;,
+storage: &quot;128GB&quot;
+}
+},
+{
+product_id: 103,
+name: &quot;Headphones&quot;,
+category: &quot;Accessories&quot;,
+brand: &quot;Sony&quot;,
+price: 3000,
+stock: 15,
+specifications: {
+type: &quot;Wireless&quot;,
+battery: &quot;30 Hours&quot;
+}
+},
+{
+product_id: 104,
+name: &quot;Wrist Watch&quot;,
+category: &quot;Fashion&quot;,
+brand: &quot;Fossil&quot;,
+price: 7000,
+stock: 8,
+specifications: {
+type: &quot;Analog&quot;,
+color: &quot;Black&quot;
+}
+},
+{
+product_id: 105,
+name: &quot;Keyboard&quot;,
+category: &quot;Accessories&quot;,
+brand: &quot;Logitech&quot;,
+price: 1500,
+stock: 25,
+specifications: {
+type: &quot;Mechanical&quot;,
+connectivity: &quot;USB&quot;
+}
+}
+])</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY ALL PRODUCTS</span>
+            <button class="copy-one" data-target="p6-c5">Copy</button>
+          </div>
+          <pre><code id="p6-c5">db.products.find().pretty()</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY ELECTRONICS PRODUCTS</span>
+            <button class="copy-one" data-target="p6-c6">Copy</button>
+          </div>
+          <pre><code id="p6-c6">db.products.find({category: &quot;Electronics&quot;})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY PRODUCTS WITH PRICE GREATER THAN 5000</span>
+            <button class="copy-one" data-target="p6-c7">Copy</button>
+          </div>
+          <pre><code id="p6-c7">db.products.find({price: {$gt: 5000}})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY PRODUCTS BETWEEN 2000 AND 10000</span>
+            <button class="copy-one" data-target="p6-c8">Copy</button>
+          </div>
+          <pre><code id="p6-c8">db.products.find({
+price: {$gte: 2000, $lte: 10000}
+})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY PRODUCT NAME AND PRICE</span>
+            <button class="copy-one" data-target="p6-c9">Copy</button>
+          </div>
+          <pre><code id="p6-c9">db.products.find(
+{},
+{_id: 0, name: 1, price: 1}
+)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">UPDATE LAPTOP PRICE</span>
+            <button class="copy-one" data-target="p6-c10">Copy</button>
+          </div>
+          <pre><code id="p6-c10">db.products.updateOne(
+{product_id: 101},
+{$set: {price: 60000}}
+)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INCREASE SMARTPHONE STOCK BY 10</span>
+            <button class="copy-one" data-target="p6-c11">Copy</button>
+          </div>
+          <pre><code id="p6-c11">db.products.updateOne(
+{product_id: 102},
+{$inc: {stock: 10}}
+)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SORT PRODUCTS BY PRICE IN ASCENDING ORDER</span>
+            <button class="copy-one" data-target="p6-c12">Copy</button>
+          </div>
+          <pre><code id="p6-c12">db.products.find().sort({price: 1})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY PRODUCTS IN DESCENDING ORDER</span>
+            <button class="copy-one" data-target="p6-c13">Copy</button>
+          </div>
+          <pre><code id="p6-c13">db.products.find().sort({price: -1})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">COUNT TOTAL PRODUCTS</span>
+            <button class="copy-one" data-target="p6-c14">Copy</button>
+          </div>
+          <pre><code id="p6-c14">db.products.countDocuments()</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">FIND THE MOST EXPENSIVE PRODUCT</span>
+            <button class="copy-one" data-target="p6-c15">Copy</button>
+          </div>
+          <pre><code id="p6-c15">db.products.find().sort({price: -1}).limit(1)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DELETE KEYBOARD PRODUCT</span>
+            <button class="copy-one" data-target="p6-c16">Copy</button>
+          </div>
+          <pre><code id="p6-c16">db.products.deleteOne({product_id: 105})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY FINAL PRODUCT CATALOG</span>
+            <button class="copy-one" data-target="p6-c17">Copy</button>
+          </div>
+          <pre><code id="p6-c17">db.products.find().pretty()</code></pre>
+        </article></div>
+    </section>
+    <section class="program" id="program-7" data-title="7.  create a collection and document and perform the following:">
+      <div class="program-title">
+        <div><span class="number">PROGRAM 07</span><h2>7.  Create a Collection and Document and perform the following:</h2></div>
+        <button class="copy-program" data-id="7">Copy full program</button>
+      </div>
+      <div class="commands">
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">COMMAND</span>
+            <button class="copy-one" data-target="p7-c1">Copy</button>
+          </div>
+          <pre><code id="p7-c1">a) Find a document by id
+b) b) Find a user by email
+c) Find a list of all users with the same first name
+d) Find all users who are more than 12 years old</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE DATABASE</span>
+            <button class="copy-one" data-target="p7-c2">Copy</button>
+          </div>
+          <pre><code id="p7-c2">use user_management</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE COLLECTION</span>
+            <button class="copy-one" data-target="p7-c3">Copy</button>
+          </div>
+          <pre><code id="p7-c3">db.createCollection(&quot;users&quot;)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INSERT USER DOCUMENTS</span>
+            <button class="copy-one" data-target="p7-c4">Copy</button>
+          </div>
+          <pre><code id="p7-c4">db.users.insertMany([
+{
+_id: 1,
+firstName: &quot;Anu&quot;,
+lastName: &quot;Sharma&quot;,
+email: &quot;anu@gmail.com&quot;,
+age: 20
+},
+{
+_id: 2,
+firstName: &quot;Rahul&quot;,
+lastName: &quot;Kumar&quot;,
+email: &quot;rahul@gmail.com&quot;,
+age: 22
+},
+{
+_id: 3,
+firstName: &quot;Anu&quot;,
+lastName: &quot;Patil&quot;,
+email: &quot;anu.patil@gmail.com&quot;,
+age: 15
+},
+{
+_id: 4,
+firstName: &quot;Priya&quot;,
+lastName: &quot;Reddy&quot;,
+email: &quot;priya@gmail.com&quot;,
+age: 12
+},
+{
+_id: 5,
+firstName: &quot;Anu&quot;,
+lastName: &quot;Verma&quot;,
+email: &quot;anu.verma@gmail.com&quot;,
+age: 25
+},
+{
+_id: 6,
+firstName: &quot;Sneha&quot;,
+lastName: &quot;Rao&quot;,
+email: &quot;sneha@gmail.com&quot;,
+age: 10
+}
+])</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY ALL USERS</span>
+            <button class="copy-one" data-target="p7-c5">Copy</button>
+          </div>
+          <pre><code id="p7-c5">db.users.find().pretty()</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">A) FIND A DOCUMENT BY ID</span>
+            <button class="copy-one" data-target="p7-c6">Copy</button>
+          </div>
+          <pre><code id="p7-c6">db.users.find({_id: 1})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">B) FIND A USER BY EMAIL</span>
+            <button class="copy-one" data-target="p7-c7">Copy</button>
+          </div>
+          <pre><code id="p7-c7">db.users.find({email: &quot;rahul@gmail.com&quot;})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">C) FIND ALL USERS WITH THE SAME FIRST NAME</span>
+            <button class="copy-one" data-target="p7-c8">Copy</button>
+          </div>
+          <pre><code id="p7-c8">db.users.find({firstName: &quot;Anu&quot;})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">D) FIND ALL USERS WHO ARE MORE THAN 12 YEARS OLD</span>
+            <button class="copy-one" data-target="p7-c9">Copy</button>
+          </div>
+          <pre><code id="p7-c9">db.users.find({age: {$gt: 12}})</code></pre>
+        </article></div>
+    </section>
+    <section class="program" id="program-8" data-title="8. perform basic curd operations(create,update,read and delete) functions for the product catalog">
+      <div class="program-title">
+        <div><span class="number">PROGRAM 08</span><h2>8. Perform basic CURD operations(create,update,read and delete) functions for the product catalog</h2></div>
+        <button class="copy-program" data-id="8">Copy full program</button>
+      </div>
+      <div class="commands">
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE DATABASE</span>
+            <button class="copy-one" data-target="p8-c1">Copy</button>
+          </div>
+          <pre><code id="p8-c1">use ProductCatalog</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE OPERATION - INSERT PRODUCTS</span>
+            <button class="copy-one" data-target="p8-c2">Copy</button>
+          </div>
+          <pre><code id="p8-c2">db.products.insertMany([
+{
+product_id: 101,
+name: &quot;Laptop&quot;,
+category: &quot;Electronics&quot;,
+price: 55000,
+quantity: 10
+},
+{
+product_id: 102,
+name: &quot;Mobile&quot;,
+category: &quot;Electronics&quot;,
+price: 20000,
+quantity: 15
+},
+{
+product_id: 103,
+name: &quot;Keyboard&quot;,
+category: &quot;Accessories&quot;,
+price: 1500,
+quantity: 20
+},
+{
+product_id: 104,
+name: &quot;Mouse&quot;,
+category: &quot;Accessories&quot;,
+price: 500,
+quantity: 30
+},
+{
+product_id: 105,
+name: &quot;Headphones&quot;,
+category: &quot;Electronics&quot;,
+price: 2500,
+quantity: 12
+}
+])</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ OPERATION - DISPLAY ALL PRODUCTS</span>
+            <button class="copy-one" data-target="p8-c3">Copy</button>
+          </div>
+          <pre><code id="p8-c3">db.products.find()</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY PRODUCTS IN FORMATTED WAY</span>
+            <button class="copy-one" data-target="p8-c4">Copy</button>
+          </div>
+          <pre><code id="p8-c4">db.products.find().pretty()</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY A PARTICULAR PRODUCT</span>
+            <button class="copy-one" data-target="p8-c5">Copy</button>
+          </div>
+          <pre><code id="p8-c5">db.products.findOne({ product_id: 101 })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY PRODUCTS BY CATEGORY</span>
+            <button class="copy-one" data-target="p8-c6">Copy</button>
+          </div>
+          <pre><code id="p8-c6">db.products.find({ category: &quot;Electronics&quot; })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">UPDATE OPERATION - UPDATE PRODUCT PRICE</span>
+            <button class="copy-one" data-target="p8-c7">Copy</button>
+          </div>
+          <pre><code id="p8-c7">db.products.updateOne(
+{ product_id: 101 },
+{ $set: { price: 60000 } }
+)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">UPDATE PRODUCT QUANTITY</span>
+            <button class="copy-one" data-target="p8-c8">Copy</button>
+          </div>
+          <pre><code id="p8-c8">db.products.updateOne(
+{ product_id: 102 },
+{ $set: { quantity: 25 } }
+)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INCREASE PRODUCT PRICE</span>
+            <button class="copy-one" data-target="p8-c9">Copy</button>
+          </div>
+          <pre><code id="p8-c9">db.products.updateOne(
+{ product_id: 103 },
+{ $inc: { price: 1000 } }
+)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DELETE OPERATION - DELETE ONE PRODUCT</span>
+            <button class="copy-one" data-target="p8-c10">Copy</button>
+          </div>
+          <pre><code id="p8-c10">db.products.deleteOne({ product_id: 104 })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DELETE MULTIPLE PRODUCTS</span>
+            <button class="copy-one" data-target="p8-c11">Copy</button>
+          </div>
+          <pre><code id="p8-c11">db.products.deleteMany({ category: &quot;Accessories&quot; })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY FINAL PRODUCT CATALOG</span>
+            <button class="copy-one" data-target="p8-c12">Copy</button>
+          </div>
+          <pre><code id="p8-c12">db.products.find().pretty()</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY DATABASE DETAILS</span>
+            <button class="copy-one" data-target="p8-c13">Copy</button>
+          </div>
+          <pre><code id="p8-c13">db
+show dbs
+show collections</code></pre>
+        </article></div>
+    </section>
+    <section class="program" id="program-9" data-title="9. design an ecommerce product catalog system using mongodb as a storage engine and insert values">
+      <div class="program-title">
+        <div><span class="number">PROGRAM 09</span><h2>9. Design an ecommerce product catalog system using MongoDB as a storage engine and insert values</h2></div>
+        <button class="copy-program" data-id="9">Copy full program</button>
+      </div>
+      <div class="commands">
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">CREATE DATABASE</span>
+            <button class="copy-one" data-target="p9-c1">Copy</button>
+          </div>
+          <pre><code id="p9-c1">use EcommerceDB</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INSERT PRODUCTS INTO THE COLLECTION</span>
+            <button class="copy-one" data-target="p9-c2">Copy</button>
+          </div>
+          <pre><code id="p9-c2">db.products.insertMany([
+{
+product_id: 101,
+name: &quot;Laptop&quot;,
+category: &quot;Electronics&quot;,
+brand: &quot;Dell&quot;,
+price: 55000,
+quantity: 10,
+description: &quot;Dell Inspiron Laptop&quot;,
+rating: 4.5
+},
+{
+product_id: 102,
+name: &quot;Smartphone&quot;,
+category: &quot;Electronics&quot;,
+brand: &quot;Samsung&quot;,
+price: 25000,
+quantity: 20,
+description: &quot;Samsung Galaxy Smartphone&quot;,
+rating: 4.3
+},
+{
+product_id: 103,
+name: &quot;Headphones&quot;,
+category: &quot;Accessories&quot;,
+brand: &quot;Sony&quot;,
+price: 3000,
+quantity: 15,
+description: &quot;Wireless Bluetooth Headphones&quot;,
+rating: 4.2
+},
+{
+product_id: 104,
+name: &quot;Smart Watch&quot;,
+category: &quot;Wearables&quot;,
+brand: &quot;Apple&quot;,
+price: 35000,
+quantity: 8,
+description: &quot;Apple Smart Watch&quot;,
+rating: 4.7
+},
+{
+product_id: 105,
+name: &quot;Keyboard&quot;,
+category: &quot;Accessories&quot;,
+brand: &quot;Logitech&quot;,
+price: 1500,
+quantity: 30,
+description: &quot;Wireless Keyboard&quot;,
+rating: 4.1
+},
+{
+product_id: 106,
+name: &quot;Television&quot;,
+category: &quot;Electronics&quot;,
+brand: &quot;LG&quot;,
+price: 45000,
+quantity: 12,
+description: &quot;LG Smart LED Television&quot;,
+rating: 4.6
+},
+{
+product_id: 107,
+name: &quot;Shoes&quot;,
+category: &quot;Fashion&quot;,
+brand: &quot;Nike&quot;,
+price: 4000,
+quantity: 25,
+description: &quot;Sports Running Shoes&quot;,
+rating: 4.4
+},
+{
+product_id: 108,
+name: &quot;Backpack&quot;,
+category: &quot;Fashion&quot;,
+brand: &quot;Puma&quot;,
+price: 2000,
+quantity: 18,
+description: &quot;Travel Backpack&quot;,
+rating: 4.0
+}
+])</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">READ - DISPLAY ALL PRODUCTS</span>
+            <button class="copy-one" data-target="p9-c3">Copy</button>
+          </div>
+          <pre><code id="p9-c3">db.products.find().pretty()</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY A PARTICULAR PRODUCT</span>
+            <button class="copy-one" data-target="p9-c4">Copy</button>
+          </div>
+          <pre><code id="p9-c4">db.products.findOne({ product_id: 101 })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SEARCH PRODUCTS BY CATEGORY</span>
+            <button class="copy-one" data-target="p9-c5">Copy</button>
+          </div>
+          <pre><code id="p9-c5">db.products.find({ category: &quot;Electronics&quot; })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SEARCH PRODUCTS BY BRAND</span>
+            <button class="copy-one" data-target="p9-c6">Copy</button>
+          </div>
+          <pre><code id="p9-c6">db.products.find({ brand: &quot;Sony&quot; })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY PRODUCTS WITHIN A PRICE RANGE</span>
+            <button class="copy-one" data-target="p9-c7">Copy</button>
+          </div>
+          <pre><code id="p9-c7">db.products.find({
+price: { $gte: 1000, $lte: 10000 }
+})</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">UPDATE PRODUCT PRICE</span>
+            <button class="copy-one" data-target="p9-c8">Copy</button>
+          </div>
+          <pre><code id="p9-c8">db.products.updateOne(
+{ product_id: 101 },
+{ $set: { price: 60000 } }
+)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">UPDATE PRODUCT QUANTITY</span>
+            <button class="copy-one" data-target="p9-c9">Copy</button>
+          </div>
+          <pre><code id="p9-c9">db.products.updateOne(
+{ product_id: 102 },
+{ $set: { quantity: 25 } }
+)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">INCREASE PRODUCT PRICE</span>
+            <button class="copy-one" data-target="p9-c10">Copy</button>
+          </div>
+          <pre><code id="p9-c10">db.products.updateOne(
+{ product_id: 103 },
+{ $inc: { price: 500 } }
+)</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DELETE A PARTICULAR PRODUCT</span>
+            <button class="copy-one" data-target="p9-c11">Copy</button>
+          </div>
+          <pre><code id="p9-c11">db.products.deleteOne({ product_id: 105 })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SORT PRODUCTS BY PRICE (ASCENDING)</span>
+            <button class="copy-one" data-target="p9-c12">Copy</button>
+          </div>
+          <pre><code id="p9-c12">db.products.find().sort({ price: 1 })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">SORT PRODUCTS BY PRICE (DESCENDING)</span>
+            <button class="copy-one" data-target="p9-c13">Copy</button>
+          </div>
+          <pre><code id="p9-c13">db.products.find().sort({ price: -1 })</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">COUNT TOTAL PRODUCTS</span>
+            <button class="copy-one" data-target="p9-c14">Copy</button>
+          </div>
+          <pre><code id="p9-c14">db.products.countDocuments()</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY FINAL PRODUCT CATALOG</span>
+            <button class="copy-one" data-target="p9-c15">Copy</button>
+          </div>
+          <pre><code id="p9-c15">db.products.find().pretty()</code></pre>
+        </article>
+        <article class="command">
+          <div class="command-head">
+            <span class="tag">DISPLAY DATABASE DETAILS</span>
+            <button class="copy-one" data-target="p9-c16">Copy</button>
+          </div>
+          <pre><code id="p9-c16">db
+show dbs
+show collections</code></pre>
+        </article></div>
+    </section></main>
+<footer>Prepared from your uploaded DBMS Practical Programs document.</footer>
+<div class="toast" id="toast">Copied ✓</div>
 <script>
-
-const programs = [
-
-{
-title: "1. GCD Using Recursive Function",
-code: `#include <stdio.h>
-
-int gcd(int a, int b)
-{
-    if (b == 0)
-        return a;
-    return gcd(b, a % b);
-}
-
-int main()
-{
-    int a, b;
-
-    printf("Enter two numbers: ");
-    scanf("%d %d", &a, &b);
-
-    printf("GCD = %d", gcd(a, b));
-
-    return 0;
-}`
-},
-
-{
-title: "2. Smallest and Largest of Array",
-code: `#include <stdio.h>
-#include <stdlib.h>
-
-int main(){
-
-    int *a,n;
-
-    printf("Enter the number of elements:");
-    scanf("%d",&n);
-
-    a = (int*)malloc(n*sizeof(int));
-    
-    for(int i=0;i<n;i++){
-        printf("Enter the %d element:",i+1);
-        scanf("%d",&a[i]);
-    }
-    int small=a[0];
-    int large=a[0];
-
-    for(int j=0;j<n;j++){
-        if(a[j]<small){
-            small=a[j];
-        }
-        if(a[j]>large){
-            large=a[j];
-        }
-    }
-
-    printf("Large:%d\n",large);
-    printf("small%d",small);
-}
-`
-},
-
-{
-title: "3. Linear Search Technique",
-code: `#include <stdio.h>
-
-int main()
-{
-    int n,search;
-    printf("Enter number of element you want:");
-    scanf("%d",&n);
-    int arr[n];
-    for(int i=0;i<n;i++)
-    {
-        scanf("%d",&arr[i]);
-    }
-    printf("enter the number to search:");
-    scanf("%d",&search);
-    for(int j=0;j<n;j++){
-        if(search == arr[0]){
-            printf("position %d",j+1);
-        }
-        return 0;
-    }
-}`
-},
-
-{
-title: "4. Binary Search Technique",
-code: `#include <stdio.h>
-
-int main(){
-    int n,i,search,low,high,mid;
-    printf("Enter the number  of elements:");
-    scanf("%d",&n);
-    int a[n];
-    for(i=0;i<n;i++){
-        printf("Enter the %d element: ",i+1);
-        scanf("%d",&a[i]);
-    }
-    printf("Enter the element to search: ");
-    scanf("%d",&search);
-    low = 0,high=n-1;
-    while(low<=high){
-        mid = (low + high) /2;
-        if(a[mid]==search){
-            printf("element found at the %d position",mid+1);
-            return 0;
-        }
-        else if(a[mid]<search){
-            low = mid+1;
-        }
-        else {
-            high =mid-1;
-        }
-    }
-    
-}`
-},
-
-{
-title: "5. Selection Sort Technique",
-code: `#include <stdio.h>
-
-int main()
-{
-    int arr[100], n, i, j, min, temp;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter elements: ");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
-
-    for(i = 0; i < n-1; i++)
-    {
-        min = i;
-
-        for(j = i+1; j < n; j++)
-        {
-            if(arr[j] < arr[min])
-                min = j;
-        }
-
-        temp = arr[i];
-        arr[i] = arr[min];
-        arr[min] = temp;
-    }
-
-    printf("Sorted array: ");
-    for(i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-
-    return 0;
-}`
-},
-
-{
-title: "6. Bubble Sort Technique",
-code: `#include <stdio.h>
-
-int main()
-{
-    int arr[100], n, i, j, temp;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter elements: ");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
-
-    for(i = 0; i < n-1; i++)
-    {
-        for(j = 0; j < n-i-1; j++)
-        {
-            if(arr[j] > arr[j+1])
-            {
-                temp = arr[j];
-                arr[j] = arr[j+1];
-                arr[j+1] = temp;
-            }
-        }
-    }
-
-    printf("Sorted array: ");
-    for(i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-
-    return 0;
-}`
-},
-
-{
-title: "7. Insertion Sort Technique",
-code: `#include <stdio.h>
-
-int main()
-{
-    int arr[100], n, i, j, key;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter elements: ");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
-
-    for(i = 1; i < n; i++)
-    {
-        key = arr[i];
-        j = i-1;
-
-        while(j >= 0 && arr[j] > key)
-        {
-            arr[j+1] = arr[j];
-            j--;
-        }
-
-        arr[j+1] = key;
-    }
-
-    printf("Sorted array: ");
-    for(i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-
-    return 0;
-}`
-},
-
-{
-title: "8. Quick Sort Technique",
-code: `#include <stdio.h>
-
-void quickSort(int arr[], int low, int high)
-{
-    int i, j, pivot, temp;
-
-    if(low < high)
-    {
-        pivot = arr[high];
-        i = low-1;
-
-        for(j = low; j < high; j++)
-        {
-            if(arr[j] < pivot)
-            {
-                i++;
-                temp = arr[i];
-                arr[i] = arr[j];
-                arr[j] = temp;
-            }
-        }
-
-        temp = arr[i+1];
-        arr[i+1] = arr[high];
-        arr[high] = temp;
-
-        int pi = i+1;
-
-        quickSort(arr, low, pi-1);
-        quickSort(arr, pi+1, high);
-    }
-}
-
-int main()
-{
-    int arr[100], n, i;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter elements: ");
-    for(i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
-
-    quickSort(arr, 0, n-1);
-
-    printf("Sorted array: ");
-    for(i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-
-    return 0;
-}`
-},
-
-{
-title: "9. Stack Implementation",
-code: `#include <stdio.h>
-#define MAX 5
-
-int stack[MAX], top = -1;
-
-void push()
-{
-    int value;
-
-    if(top == MAX-1)
-        printf("Stack Overflow");
-    else
-    {
-        printf("Enter value: ");
-        scanf("%d", &value);
-        stack[++top] = value;
-    }
-}
-
-void pop()
-{
-    if(top == -1)
-        printf("Stack Underflow");
-    else
-        printf("Deleted: %d", stack[top--]);
-}
-
-void display()
-{
-    int i;
-
-    if(top == -1)
-        printf("Stack is empty");
-    else
-        for(i = top; i >= 0; i--)
-            printf("%d\\n", stack[i]);
-}
-
-int main()
-{
-    int choice;
-
-    while(1)
-    {
-        printf("\\n1.Push 2.Pop 3.Display 4.Exit\\n");
-        scanf("%d", &choice);
-
-        switch(choice)
-        {
-            case 1: push(); break;
-            case 2: pop(); break;
-            case 3: display(); break;
-            case 4: return 0;
-            default: printf("Invalid choice");
-        }
-    }
-}`
-},
-
-{
-title: "10. Tower of Hanoi Problem",
-code: `#include <stdio.h>
-
-void hanoi(int n, char from, char to, char aux)
-{
-    if(n == 1)
-    {
-        printf("Move disk 1 from %c to %c\\n", from, to);
-        return;
-    }
-
-    hanoi(n-1, from, aux, to);
-
-    printf("Move disk %d from %c to %c\\n", n, from, to);
-
-    hanoi(n-1, aux, to, from);
-}
-
-int main()
-{
-    int n;
-
-    printf("Enter number of disks: ");
-    scanf("%d", &n);
-
-    if(n > 0)
-        hanoi(n, 'A', 'C', 'B');
-
-    return 0;
-}`
-},
-
-{
-title: "11. Simple Queue",
-code: `#include <stdio.h>
-#define MAX 5
-
-int queue[MAX];
-int front = -1, rear = -1;
-
-void enqueue()
-{
-    int value;
-
-    if(rear == MAX-1)
-        printf("Queue Overflow");
-    else
-    {
-        printf("Enter value: ");
-        scanf("%d", &value);
-
-        if(front == -1)
-            front = 0;
-
-        queue[++rear] = value;
-    }
-}
-
-void dequeue()
-{
-    if(front == -1)
-        printf("Queue Underflow");
-    else
-    {
-        printf("Deleted: %d", queue[front++]);
-
-        if(front > rear)
-            front = rear = -1;
-    }
-}
-
-void display()
-{
-    int i;
-
-    if(front == -1)
-        printf("Queue is empty");
-    else
-        for(i = front; i <= rear; i++)
-            printf("%d ", queue[i]);
-}
-
-int main()
-{
-    int choice;
-
-    while(1)
-    {
-        printf("\\n1.Enqueue 2.Dequeue 3.Display 4.Exit\\n");
-        scanf("%d", &choice);
-
-        switch(choice)
-        {
-            case 1: enqueue(); break;
-            case 2: dequeue(); break;
-            case 3: display(); break;
-            case 4: return 0;
-            default: printf("Invalid choice");
-        }
-    }
-}`
-},
-
-{
-title: "12. Linear Linked List",
-code: `#include <stdio.h>
-#include <stdlib.h>
-
-struct node
-{
-    int data;
-    struct node *next;
-};
-
-int main()
-{
-    struct node *head, *second, *third, *temp;
-
-    head = malloc(sizeof(struct node));
-    second = malloc(sizeof(struct node));
-    third = malloc(sizeof(struct node));
-
-    if(head == NULL || second == NULL || third == NULL)
-        return 1;
-
-    head->data = 10;
-    second->data = 20;
-    third->data = 30;
-
-    head->next = second;
-    second->next = third;
-    third->next = NULL;
-
-    printf("Linked List:\\n");
-
-    temp = head;
-
-    while(temp != NULL)
-    {
-        printf("%d -> ", temp->data);
-        temp = temp->next;
-    }
-
-    printf("NULL");
-
-    free(third);
-    free(second);
-    free(head);
-
-    return 0;
-}`
-},
-
-{
-title: "13. Circular Linked List",
-code: `#include <stdio.h>
-#include <stdlib.h>
-
-struct node
-{
-    int data;
-    struct node *next;
-};
-
-int main()
-{
-    struct node *first, *second, *third;
-
-    first = malloc(sizeof(struct node));
-    second = malloc(sizeof(struct node));
-    third = malloc(sizeof(struct node));
-
-    if(first == NULL || second == NULL || third == NULL)
-        return 1;
-
-    first->data = 10;
-    second->data = 20;
-    third->data = 30;
-
-    first->next = second;
-    second->next = third;
-    third->next = first;
-
-    printf("Circular Linked List:\\n");
-    printf("%d -> %d -> %d -> %d",
-        first->data, second->data,
-        third->data, first->data);
-
-    free(first);
-    free(second);
-    free(third);
-
-    return 0;
-}`
-},
-
-{
-title: "14. Doubly Linked List",
-code: `#include <stdio.h>
-#include <stdlib.h>
-
-struct node
-{
-    int data;
-    struct node *prev;
-    struct node *next;
-};
-
-int main()
-{
-    struct node *first, *second, *third;
-
-    first = malloc(sizeof(struct node));
-    second = malloc(sizeof(struct node));
-    third = malloc(sizeof(struct node));
-
-    if(first == NULL || second == NULL || third == NULL)
-        return 1;
-
-    first->data = 10;
-    second->data = 20;
-    third->data = 30;
-
-    first->prev = NULL;
-    first->next = second;
-
-    second->prev = first;
-    second->next = third;
-
-    third->prev = second;
-    third->next = NULL;
-
-    printf("Forward direction:\\n");
-    printf("%d <-> %d <-> %d",
-        first->data, second->data, third->data);
-
-    printf("\\nBackward direction:\\n");
-    printf("%d <-> %d <-> %d",
-        third->data, second->data, first->data);
-
-    free(first);
-    free(second);
-    free(third);
-
-    return 0;
-}`
-},
-
-{
-title: "15. Binary Tree Traversals",
-code: `#include <stdio.h>
-#include <stdlib.h>
-
-struct node
-{
-    int data;
-    struct node *left;
-    struct node *right;
-};
-
-void inorder(struct node *root)
-{
-    if(root != NULL)
-    {
-        inorder(root->left);
-        printf("%d ", root->data);
-        inorder(root->right);
-    }
-}
-
-void preorder(struct node *root)
-{
-    if(root != NULL)
-    {
-        printf("%d ", root->data);
-        preorder(root->left);
-        preorder(root->right);
-    }
-}
-
-void postorder(struct node *root)
-{
-    if(root != NULL)
-    {
-        postorder(root->left);
-        postorder(root->right);
-        printf("%d ", root->data);
-    }
-}
-
-int main()
-{
-    struct node *root, *left, *right;
-
-    root = malloc(sizeof(struct node));
-    left = malloc(sizeof(struct node));
-    right = malloc(sizeof(struct node));
-
-    if(root == NULL || left == NULL || right == NULL)
-        return 1;
-
-    root->data = 10;
-    root->left = left;
-    root->right = right;
-
-    left->data = 20;
-    left->left = NULL;
-    left->right = NULL;
-
-    right->data = 30;
-    right->left = NULL;
-    right->right = NULL;
-
-    printf("Inorder Traversal: ");
-    inorder(root);
-
-    printf("\\nPreorder Traversal: ");
-    preorder(root);
-
-    printf("\\nPostorder Traversal: ");
-    postorder(root);
-
-    free(left);
-    free(right);
-    free(root);
-
-    return 0;
-}`
-}
-
-];
-
-const container = document.getElementById("programs");
-
-programs.forEach((program, index) => {
-    const div = document.createElement("div");
-    div.className = "program";
-
-    const heading = document.createElement("h2");
-    heading.textContent = program.title;
-
-    const button = document.createElement("button");
-    button.textContent = "Copy Code";
-
-    const pre = document.createElement("pre");
-    const code = document.createElement("code");
-    code.textContent = program.code;
-
-    button.onclick = async () => {
-        await navigator.clipboard.writeText(program.code);
-        button.textContent = "Copied!";
-        setTimeout(() => button.textContent = "Copy Code", 1200);
-    };
-
-    pre.appendChild(code);
-    div.appendChild(heading);
-    div.appendChild(button);
-    div.appendChild(pre);
-
-    container.appendChild(div);
-});
-
-function copyAll() {
-    const all = programs.map(p =>
-        p.title + "\n\n" + p.code
-    ).join("\n\n----------------------\n\n");
-
-    navigator.clipboard.writeText(all);
-    alert("All 15 programs copied!");
-}
-
-document.getElementById("search").addEventListener("input", function() {
-    const query = this.value.toLowerCase();
-
-    document.querySelectorAll(".program").forEach(program => {
-        program.classList.toggle(
-            "hidden",
-            !program.textContent.toLowerCase().includes(query)
-        );
-    });
-});
-
+const toast=document.getElementById('toast');
+function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>toast.classList.remove('show'),1400)}
+async function copyText(value){try{await navigator.clipboard.writeText(value)}catch(e){const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}}
+document.querySelectorAll('.copy-one').forEach(b=>b.addEventListener('click',async()=>{await copyText(document.getElementById(b.dataset.target).innerText);notify('Command copied')}));
+document.querySelectorAll('.copy-program').forEach(b=>b.addEventListener('click',async()=>{const s=document.getElementById('program-'+b.dataset.id);await copyText([...s.querySelectorAll('pre code')].map(x=>x.innerText).join('\n\n'));notify('Full program copied')}));
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase().trim(),n=0;document.querySelectorAll('.program').forEach(s=>{let ok=s.innerText.toLowerCase().includes(q);s.classList.toggle('hidden',!ok);if(ok)n++});document.getElementById('count').textContent=n+' programs shown'});
 </script>
-</body>
-</html>
+</body></html>
